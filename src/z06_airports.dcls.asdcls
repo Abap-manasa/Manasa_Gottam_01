@@ -1,0 +1,12 @@
+@EndUserText.label: 'ACCESS CONTROL'
+@MappingRole: true
+define role Z06_AIRPORTS {
+    grant 
+        select
+            on
+                Z06_AIRPORTS
+                    where
+                        //Country = 'DE' ; //aspect pfcg_auth(/dmo/trvl, /DMO/CNTRY, ACTVT = '03');
+                       (Country) = aspect pfcg_auth(/dmo/trvl, /DMO/CNTRY, ACTVT = '03');
+                        
+}

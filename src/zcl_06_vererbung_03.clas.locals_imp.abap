@@ -1,0 +1,105 @@
+*"* use this source file for the definition and implementation of
+*"* local helper classes, interface definitions and type
+*"* declarations
+class lcl_fahrzeuge definition.
+
+  public section.
+
+  TYPES:BEGIN OF fs_attribute,       "Lokal struktur
+        fahrzeugdaten TYPE string,
+        wert TYPE string,
+        END OF fs_attribute.
+
+  TYPES ft_attribute TYPE SORTED TABLE OF fs_attribute      "Lokale Internal Table erstellt
+                     WITH UNIQUE KEY fahrzeugdaten.
+
+
+METHODS constructor
+  IMPORTING
+    i_hersteller TYPE string
+    i_typ TYPE string
+    i_ps TYPE i.
+
+
+METHODS get_attributes RETURNING VALUE(rt_attribute) TYPE ft_attribute.
+
+  protected section.
+    DATA hersteller TYPE string.    " Made protected to access variables outside of the class
+    DATA typ TYPE string.
+    DATA ps TYPE i.
+
+  private section.
+
+
+
+
+
+
+
+endclass.
+
+class lcl_fahrzeuge implementation.
+
+  method constructor.
+
+    me->hersteller = i_hersteller.
+    me->typ = i_typ.
+    me->ps = i_ps.
+
+  endmethod.
+
+
+  method get_attributes.
+
+rt_attribute = VALUE #( ( fahrzeugdaten = 'Hersteller' wert = hersteller )
+                         ( fahrzeugdaten = 'Typ'  wert = typ )
+                          ( fahrzeugdaten = 'PS'  wert = ps ) ).
+  endmethod.
+
+endclass.
+
+
+class  lcl_lkw definition INHERITING FROM lcl_fahrzeuge.   " Inheriting from the above class
+
+        public section.
+
+          METHODS constructor                "Neuen constructor mit subclass
+            IMPORTING
+              i_hersteller TYPE string
+              i_typ TYPE string
+              i_ps TYPE i
+              i_ladung TYPE p.            "Neuen attribute added
+
+Methods get_attributes REDEFINITION.        " Redefining methods
+
+        protected section.
+        private section.
+
+        DATA ladung TYPE p DECIMALS 2.    " Neue Eigenschaft der LKW
+
+      endclass.
+
+      class lcl_lkw implementation.
+
+  method constructor.
+
+    super->constructor( i_hersteller = i_hersteller   " Mit super-> auf Oberklasse
+                        i_typ = i_typ
+                        i_ps = i_ps ).
+
+    me->ladung = i_ladung.
+
+  endmethod.
+
+        method get_attributes.
+
+*        1-option  Redefinition verwendet geschütze Attribute der Oberklasse
+
+rt_attribute = VALUE #( ( fahrzeugdaten = 'Hersteller' wert = hersteller )
+                         ( fahrzeugdaten = 'Typ'  wert = typ )
+                          ( fahrzeugdaten = 'PS'  wert = ps )
+                          ( fahrzeugdaten = 'Ladung'  wert = ladung ) ).
+
+  endmethod.
+
+endclass.
